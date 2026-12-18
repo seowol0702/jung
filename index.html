@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#0077BE">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="우리 회사가 받을 수 있는 고용지원금, 최대 5,000만원까지 1분만에 무료 조회. 로그인·서류·비용 없이 이름과 연락처만 남기면 고용이음 전문가가 직접 안내드립니다.">
+<meta name="description" content="우리 회사가 고용지원금 대상인지 1분 만에 무료로 확인하세요. 서류·비용 없이 버튼 한 번으로 조회 페이지에 연결됩니다.">
 <meta property="og:title" content="고용이음 | 고용지원금 대상 여부 확인">
-<meta property="og:description" content="우리 회사가 고용지원금 대상인지 연락처만 남기면 1분 만에 확인.">
+<meta property="og:description" content="우리 회사가 고용지원금 대상인지 버튼 한 번으로 1분 만에 확인.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://goyongeeum.kr/">
 <title>고용이음 | 고용지원금 대상 여부 확인</title>
@@ -940,6 +940,41 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
 .hero .form-footer{margin-top:12px;font-size:12px}
 .floating-cta.is-hidden{opacity:0;pointer-events:none;transform:translateY(20px)}
 .floating-cta{transition:opacity .25s,transform .25s}
+
+/* ============================================================
+   v7 추가: 폼 없이 버튼으로 바로 조회, 카드 링크, 가이드 목록
+============================================================ */
+a.form-submit{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:0}
+.form-section a.form-submit{margin-top:4px}
+.hero .hero-form .form-badges{margin-bottom:16px}
+a.benefit-card,a.case-card{display:block;color:inherit}
+.card-more{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--blue)}
+.mini-note{margin-top:18px;font-size:12.5px;color:var(--text-mute);text-align:center;line-height:1.7}
+.mid-cta{max-width:480px;margin:26px auto 0}
+
+.guide{background:var(--bg-soft)}
+.guide-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:768px){.guide-list{grid-template-columns:1fr 1fr;gap:14px}}
+.guide-item{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.guide-item:active{transform:scale(.995)}
+@media (min-width:768px){.guide-item:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}}
+.guide-thumb{flex:0 0 96px;min-height:92px;background:#DDE7F2 center/cover no-repeat}
+@media (min-width:768px){.guide-thumb{flex-basis:120px;min-height:104px}}
+.guide-body{display:flex;flex-direction:column;justify-content:center;padding:12px 14px;min-width:0}
+.guide-cat{font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:4px}
+.guide-title{font-size:15px;font-weight:800;line-height:1.42;letter-spacing:-.3px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:768px){.guide-title{font-size:16px}}
+.guide-list.fold .guide-extra{display:none}
+.guide-more{display:block;width:100%;max-width:480px;margin:18px auto 0;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:15.5px;font-weight:800;color:var(--text)}
+.guide-more:active{transform:translateY(1px)}
+
+.floating-cta a{
+  width:100%;min-height:58px;font-size:16px;font-weight:800;color:#fff;
+  background:linear-gradient(90deg,var(--blue) 0%,var(--blue-lt) 100%);
+  border-radius:14px;box-shadow:0 10px 26px rgba(0,119,190,.42);letter-spacing:-.3px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.floating-cta a:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -952,7 +987,7 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
     <a href="https://goyongeeum.kr/" target="_blank" rel="noopener" class="logo-link" aria-label="고용이음 홈페이지 새창으로 열기">
       <img id="brandLogo" alt="고용이음" class="logo-img">
     </a>
-    <a href="#apply" class="header-cta">1분 무료 진단 →</a>
+    <a href="https://taxpartner.kr/new/selectType?managerID=96247" class="header-cta">1분 무료 조회 →</a>
   </div>
 </header>
 
@@ -970,45 +1005,20 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
       지금 확인해보세요
     </h1>
     <p class="hero-desc">
-      이름과 연락처만 남기시면 <strong>대상 여부 확인 페이지</strong>로 바로 연결됩니다.<br>
-      로그인·서류·비용 없이 <strong>1분</strong>이면 끝납니다.
+      아래 버튼을 누르면 <strong>대상 여부 확인 페이지</strong>로 바로 연결됩니다.<br>
+      서류·비용 없이 <strong>1분</strong>이면 끝납니다.
     </p>
 
     <div class="form-wrap hero-form" id="apply">
       <div class="form-badges">
-        <span class="form-badge">✓ 로그인 없이</span>
         <span class="form-badge">✓ 서류 없이</span>
         <span class="form-badge">✓ 비용 없이</span>
+        <span class="form-badge">✓ 1분이면 끝</span>
       </div>
-      <form class="lead-form" novalidate>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="name">이름 <span class="req">*</span></label>
-            <input type="text" id="name" class="lead-name" name="name" placeholder="사장님 또는 담당자 성함" autocomplete="name" required>
-          </div>
-          <div class="form-field">
-            <label for="phone">연락처 <span class="req">*</span></label>
-            <input type="tel" id="phone" class="lead-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
-          </div>
-        </div>
-        <div class="agree-mini">
-          <label class="agree-check">
-            <input type="checkbox" class="lead-agree" required checked>
-            <span>개인정보 수집·이용 동의 <span class="req">(필수)</span></span>
-          </label>
-          <button type="button" class="agree-toggle" aria-expanded="false">자세히</button>
-          <div class="agree-detail" hidden>
-            • 수집항목: 이름, 연락처<br>
-            • 수집목적: 고용지원금 대상 여부 확인 결과 안내 및 상담<br>
-            • 보유기간: 상담 완료 후 1년 (관련 법령에 따름)<br>
-            • 동의 거부 시 결과 안내가 제한될 수 있습니다.
-          </div>
-        </div>
-        <button type="submit" class="form-submit lead-submit">대상 여부 확인하기 <span class="btn-arrow" aria-hidden="true">→</span></button>
-        <p class="form-footer">
-          <span class="check">✓</span>제출 즉시 확인 페이지로 자동 연결 · 언제든 부담 없이 거절 가능
-        </p>
-      </form>
+      <a href="https://taxpartner.kr/new/selectType?managerID=96247" class="form-submit cta-link">대상 여부 확인하기 <span class="btn-arrow" aria-hidden="true">→</span></a>
+      <p class="form-footer">
+        <span class="check">✓</span>버튼을 누르면 확인 페이지로 바로 연결됩니다
+      </p>
     </div>
 
     <div class="hero-trust">
@@ -1033,7 +1043,7 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
 </section>
 
 <!-- ============================================================
-     Benefits — 대표 지원금
+     Benefits — 대표 지원금 (각 카드 → 가이드 글)
 ============================================================ -->
 <section class="section benefits" id="benefits">
   <div class="container">
@@ -1043,68 +1053,114 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
       <p class="section-sub">고용이음이 전문으로 다루는 핵심 고용지원금입니다.</p>
     </div>
     <div class="benefits-grid">
-      <div class="benefit-card">
+      <a class="benefit-card" href="posts/cheongnyeon-doyak.html">
         <span class="benefit-tag">청년 고용</span>
         <h3>청년일자리<br>도약장려금</h3>
         <span class="benefit-amount-label">청년 1인당 최대</span>
-        <div class="benefit-amount">1,200<span class="unit">만원</span></div>
-        <p>만 15~34세 청년을 정규직으로 채용한 기업 대상. 청년과 기업 모두에게 혜택이 돌아갑니다.</p>
-      </div>
-      <div class="benefit-card">
+        <div class="benefit-amount">720<span class="unit">만원</span></div>
+        <p>청년을 정규직으로 채용해 6개월 이상 유지한 기업에 월 60만원씩 최대 1년 지원합니다.</p>
+        <span class="card-more">자세히 보기 →</span>
+      </a>
+      <a class="benefit-card" href="posts/integrated-tax-credit.html">
         <span class="benefit-tag">세액공제</span>
         <h3>통합고용<br>세액공제</h3>
-        <span class="benefit-amount-label">증가 인원 1명당 최대</span>
+        <span class="benefit-amount-label">증가 인원 1명당 연 최대</span>
         <div class="benefit-amount">1,550<span class="unit">만원</span></div>
-        <p>상시근로자가 증가한 기업에 3년간 세액공제. 경정청구로 소급 환급도 가능합니다.</p>
-      </div>
-      <div class="benefit-card">
+        <p>상시근로자가 늘어난 기업의 세금을 줄여 줍니다. 2023~2025년분 기준이며, 경정청구로 소급 환급도 가능합니다.</p>
+        <span class="card-more">자세히 보기 →</span>
+      </a>
+      <a class="benefit-card" href="posts/durunuri.html">
         <span class="benefit-tag">사회보험</span>
         <h3>두루누리<br>사회보험 지원</h3>
         <span class="benefit-amount-label">보험료 최대</span>
         <div class="benefit-amount">80<span class="unit">%</span></div>
-        <p>10인 미만 사업장의 저임금 근로자 국민연금·고용보험료를 매월 지원합니다.</p>
-      </div>
-      <div class="benefit-card">
-        <span class="benefit-tag">고령·경력단절</span>
-        <h3>고령자·경력단절<br>고용지원금</h3>
-        <span class="benefit-amount-label">연 최대</span>
-        <div class="benefit-amount">720<span class="unit">만원</span></div>
-        <p>60세 이상 또는 경력단절여성을 채용한 기업에 주어지는 고용 장려 혜택입니다.</p>
-      </div>
+        <p>10인 미만 사업장의 신규가입 근로자 국민연금·고용보험료를 최대 36개월 지원합니다.</p>
+        <span class="card-more">자세히 보기 →</span>
+      </a>
+      <a class="benefit-card" href="posts/continued-employment.html">
+        <span class="benefit-tag">고령자 고용</span>
+        <h3>고령자<br>계속고용장려금</h3>
+        <span class="benefit-amount-label">1인당 최대</span>
+        <div class="benefit-amount">1,440<span class="unit">만원</span></div>
+        <p>정년을 맞은 직원을 계속 고용하면 최대 3년간 지원합니다. 비수도권 기준 금액입니다.</p>
+        <span class="card-more">자세히 보기 →</span>
+      </a>
     </div>
+    <p class="mini-note">※ 금액은 요건을 모두 충족했을 때의 최대치이며, 회사마다 결과가 다릅니다.</p>
   </div>
 </section>
 
 <!-- ============================================================
-     Cases — 실제 환급 사례
+     Guide — 지원금 가이드 20편
+============================================================ -->
+<section class="section guide" id="guide">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">GUIDE</div>
+      <h2 class="section-title">꼭 알아야 할 <span class="ac-b">지원금 가이드</span></h2>
+      <p class="section-sub">법령과 2026년 공고를 기준으로 정리한 글 20편입니다.</p>
+    </div>
+    <div class="guide-list fold" id="guideList">
+      <a class="guide-item" href="posts/goyong-2026-total.html"><span class="guide-thumb" style="background-image:url(img/total.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">고용만 해도 받는 2026년 고용지원금 총정리</span></span></a>
+      <a class="guide-item" href="posts/cheongnyeon-doyak.html"><span class="guide-thumb" style="background-image:url(img/young.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">청년 채용하면 1인당 최대 720만원, 청년일자리도약장려금 2026</span></span></a>
+      <a class="guide-item" href="posts/gyeongjeong-what.html"><span class="guide-thumb" style="background-image:url(img/refund.jpg)"></span><span class="guide-body"><span class="guide-cat">세액공제·경정청구</span><span class="guide-title">경정청구란? 이미 낸 세금, 5년 안에 돌려받을 수 있어요</span></span></a>
+      <a class="guide-item" href="posts/integrated-tax-credit.html"><span class="guide-thumb" style="background-image:url(img/chart.jpg)"></span><span class="guide-body"><span class="guide-cat">세액공제·경정청구</span><span class="guide-title">통합고용세액공제 2026 완전정리 — 바뀐 계산법부터 과거분 환급까지</span></span></a>
+      <a class="guide-item" href="posts/durunuri.html"><span class="guide-thumb" style="background-image:url(img/smallbiz.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">매달 나가는 4대보험료 80% 지원, 두루누리 총정리</span></span></a>
+      <a class="guide-item" href="posts/continued-employment.html"><span class="guide-thumb" style="background-image:url(img/senior.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">정년 맞은 직원 계속 고용하면 최대 1,440만원</span></span></a>
+      <a class="guide-item guide-extra" href="posts/workers-count-error.html"><span class="guide-thumb" style="background-image:url(img/docs.jpg)"></span><span class="guide-body"><span class="guide-cat">세액공제·경정청구</span><span class="guide-title">계산 하나 틀려서 세액공제를 통째로 놓치는 이유</span></span></a>
+      <a class="guide-item guide-extra" href="posts/labor-cost-3.html"><span class="guide-thumb" style="background-image:url(img/payroll.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">인건비 부담 줄여주는 고용지원금 3가지</span></span></a>
+      <a class="guide-item guide-extra" href="posts/childcare-replacement.html"><span class="guide-thumb" style="background-image:url(img/parent.jpg)"></span><span class="guide-body"><span class="guide-cat">고용지원금</span><span class="guide-title">육아휴직 인력 공백, 월 최대 140만원 지원받는 법</span></span></a>
+      <a class="guide-item guide-extra" href="posts/gijang-vs-gyeongjeong.html"><span class="guide-thumb" style="background-image:url(img/accounting.jpg)"></span><span class="guide-body"><span class="guide-cat">세액공제·경정청구</span><span class="guide-title">기장 세무사가 있어도 경정청구는 따로 해야 하는 이유</span></span></a>
+      <a class="guide-item guide-extra" href="posts/policy-fund.html"><span class="guide-thumb" style="background-image:url(img/bank.jpg)"></span><span class="guide-body"><span class="guide-cat">정책자금</span><span class="guide-title">은행 대출이 부담이라면, 꼭 알아야 할 정책자금 총정리</span></span></a>
+      <a class="guide-item guide-extra" href="posts/policy-vs-loan.html"><span class="guide-thumb" style="background-image:url(img/finance.jpg)"></span><span class="guide-body"><span class="guide-cat">정책자금</span><span class="guide-title">은행 대출보다 정책자금이 유리한 3가지 이유</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-manufacturing.html"><span class="guide-thumb" style="background-image:url(img/factory.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">제조업 18인 — 놓친 고용 세액공제 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-service.html"><span class="guide-thumb" style="background-image:url(img/busyoffice.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">서비스업 9인 — 단시간 강사까지 센 세액공제 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-retail.html"><span class="guide-thumb" style="background-image:url(img/warehouse.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">도소매 25인 — 정규직 전환·추가 채용 공제 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-construction.html"><span class="guide-thumb" style="background-image:url(img/construction.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">건설업 32인 — 기간제 기능공 재계산 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-logistics.html"><span class="guide-thumb" style="background-image:url(img/logistics.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">물류 28인 — 60세 이상 기사 채용 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-startup.html"><span class="guide-thumb" style="background-image:url(img/startup.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">IT 스타트업 15인 — 적자 연도 공제 이월 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-clinic.html"><span class="guide-thumb" style="background-image:url(img/clinic.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">의원 8인 — 경력단절·육아휴직 복귀 공제 계산 예시</span></span></a>
+      <a class="guide-item guide-extra" href="posts/case-restaurant.html"><span class="guide-thumb" style="background-image:url(img/restaurant.jpg)"></span><span class="guide-body"><span class="guide-cat">업종별 계산 예시</span><span class="guide-title">음식점 12인 — 알바·정규직 전환 공제 계산 예시</span></span></a>
+    </div>
+    <button type="button" class="guide-more" id="guideMore">가이드 20편 전체 보기</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     Cases — 업종별 환급 계산 예시 (각 카드 → 계산 과정 글)
 ============================================================ -->
 <section class="section cases">
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">CASE</div>
-      <h2 class="section-title">실제 <span class="ac-g">환급 사례</span></h2>
-      <p class="section-sub">고용이음을 통해 실제로 지원금을 받은 사례입니다.</p>
+      <h2 class="section-title">업종별 <span class="ac-g">환급 계산 예시</span></h2>
+      <p class="section-sub">우리 업종이라면 얼마나 될지, 법령 기준으로 계산해 봤습니다.</p>
     </div>
     <div class="cases-grid">
-      <div class="case-card">
+      <a class="case-card" href="posts/case-manufacturing.html">
         <span class="case-industry">제조업</span>
-        <div class="case-info"><strong>A 제조업체</strong>상시근로자 18명 · 법인사업자</div>
-        <div class="case-amount-label">통합고용세액공제 소급 환급</div>
-        <div class="case-amount">4,200<span class="unit">만원</span></div>
-      </div>
-      <div class="case-card">
+        <div class="case-info"><strong>제조업 18인</strong>군필 청년·60세 이상 직원 재분류</div>
+        <div class="case-amount-label">통합고용세액공제 경정청구</div>
+        <div class="case-amount">4,600<span class="unit">만원</span></div>
+        <span class="card-more">계산 과정 보기 →</span>
+      </a>
+      <a class="case-card" href="posts/case-service.html">
         <span class="case-industry">서비스업</span>
-        <div class="case-info"><strong>B 서비스업</strong>상시근로자 9명 · 개인사업자</div>
-        <div class="case-amount-label">청년일자리도약장려금 수령</div>
-        <div class="case-amount">2,880<span class="unit">만원</span></div>
-      </div>
-      <div class="case-card">
+        <div class="case-info"><strong>서비스업 9인</strong>단시간 강사를 0.5명으로 계산</div>
+        <div class="case-amount-label">통합고용세액공제 경정청구</div>
+        <div class="case-amount">2,550<span class="unit">만원</span></div>
+        <span class="card-more">계산 과정 보기 →</span>
+      </a>
+      <a class="case-card" href="posts/case-retail.html">
         <span class="case-industry">도소매업</span>
-        <div class="case-info"><strong>C 유통회사</strong>상시근로자 25명 · 법인사업자</div>
-        <div class="case-amount-label">통합고용세액공제 + 두루누리</div>
-        <div class="case-amount">6,750<span class="unit">만원</span></div>
-      </div>
+        <div class="case-info"><strong>도소매 25인</strong>정규직 전환 3명 + 청년 채용 2명</div>
+        <div class="case-amount-label">정규직 전환 공제 + 증가분 공제</div>
+        <div class="case-amount">6,800<span class="unit">만원</span></div>
+        <span class="card-more">계산 과정 보기 →</span>
+      </a>
     </div>
+    <p class="mini-note">※ 이해를 돕기 위한 가상 계산 예시이며 실제 특정 업체의 사례가 아닙니다. 실제 금액은 회사 상황에 따라 달라집니다.</p>
+    <div class="mid-cta"><a href="https://taxpartner.kr/new/selectType?managerID=96247" class="form-submit cta-link">우리 회사 대상 여부 확인하기 <span class="btn-arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1121,8 +1177,8 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
     <div class="steps-grid">
       <div class="step-card">
         <div class="step-num">1</div>
-        <h4>1분 무료 진단</h4>
-        <p>이름·연락처만 남기면 담당자가 직접 연락드립니다.</p>
+        <h4>1분 무료 조회</h4>
+        <p>버튼을 누르면 조회 페이지로 바로 연결됩니다.</p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
@@ -1200,52 +1256,27 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          <span class="faq-q-inner"><span class="faq-q-label">Q.</span><span class="faq-q-text">진단만 받고 진행 안 해도 되나요?</span></span>
+          <span class="faq-q-inner"><span class="faq-q-label">Q.</span><span class="faq-q-text">조회만 하고 진행 안 해도 되나요?</span></span>
           <span class="faq-toggle" aria-hidden="true">+</span>
         </button>
-        <div class="faq-a"><div class="faq-a-inner">네, 전혀 부담 갖지 마세요. 결과 확인 후 <strong>진행 여부는 자유롭게 선택</strong>하시면 됩니다. 진단·상담 단계에서는 어떤 비용도 발생하지 않습니다.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">네, 전혀 부담 갖지 마세요. 결과 확인 후 <strong>진행 여부는 자유롭게 선택</strong>하시면 됩니다. 조회·상담 단계에서는 어떤 비용도 발생하지 않습니다.</div></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     Form — 1분 무료 진단 신청
+     마지막 안내 — 바로 조회
 ============================================================ -->
 <section class="form-section" id="apply-bottom">
   <div class="container">
     <div class="form-wrap">
-      <h2 class="form-title">아직 확인 전이시라면<br><span class="ac">이름과 연락처만 남겨주세요</span></h2>
-      <p class="form-sub">제출 즉시 대상 여부 확인 페이지로 연결됩니다.<br>로그인·서류·비용 없이 1분이면 끝납니다.</p>
-      <form class="lead-form" novalidate>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="name2">이름 <span class="req">*</span></label>
-            <input type="text" id="name2" class="lead-name" name="name" placeholder="사장님 또는 담당자 성함" autocomplete="name" required>
-          </div>
-          <div class="form-field">
-            <label for="phone2">연락처 <span class="req">*</span></label>
-            <input type="tel" id="phone2" class="lead-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
-          </div>
-        </div>
-        <div class="agree-mini">
-          <label class="agree-check">
-            <input type="checkbox" class="lead-agree" required checked>
-            <span>개인정보 수집·이용 동의 <span class="req">(필수)</span></span>
-          </label>
-          <button type="button" class="agree-toggle" aria-expanded="false">자세히</button>
-          <div class="agree-detail" hidden>
-            • 수집항목: 이름, 연락처<br>
-            • 수집목적: 고용지원금 대상 여부 확인 결과 안내 및 상담<br>
-            • 보유기간: 상담 완료 후 1년 (관련 법령에 따름)<br>
-            • 동의 거부 시 결과 안내가 제한될 수 있습니다.
-          </div>
-        </div>
-        <button type="submit" class="form-submit lead-submit">대상 여부 확인하기 <span class="btn-arrow" aria-hidden="true">→</span></button>
-        <p class="form-footer">
-          <span class="check">✓</span>언제든지 부담 없이 거절하실 수 있습니다
-        </p>
-      </form>
+      <h2 class="form-title">아직 확인 전이시라면<br><span class="ac">지금 바로 조회해 보세요</span></h2>
+      <p class="form-sub">버튼을 누르면 대상 여부 확인 페이지로 연결됩니다.<br>서류·비용 없이 1분이면 끝납니다.</p>
+      <a href="https://taxpartner.kr/new/selectType?managerID=96247" class="form-submit cta-link">대상 여부 확인하기 <span class="btn-arrow" aria-hidden="true">→</span></a>
+      <p class="form-footer">
+        <span class="check">✓</span>결과 확인 후 진행 여부는 자유롭게 선택하시면 됩니다
+      </p>
     </div>
   </div>
 </section>
@@ -1275,137 +1306,57 @@ input,select,textarea{font-family:inherit;font-size:16px}  /* iOS 자동확대 �
      Floating Mobile CTA
 ============================================================ -->
 <div class="floating-cta" id="floatingCta">
-  <button type="button" aria-label="1분 무료 진단 신청 폼으로 이동">
+  <a href="https://taxpartner.kr/new/selectType?managerID=96247" aria-label="대상 여부 확인 페이지로 이동">
     <span>대상 여부 확인하기</span> <span>→</span>
-  </button>
+  </a>
 </div>
 
 <script>
-/* ============================================================
-   🔧 설정
-============================================================ */
-const LEAD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyOFw6FI15Ecj4CjQezODwkn2VltHaoR9j-HUP0-7KSRYcE0qIgv2I0vlGPMb6RNj1w/exec';
-const REDIRECT_URL = 'https://taxpartner.kr/new/selectType?managerID=96247';
-
-/* ============================================================
-   로고 Base64 임베드
-============================================================ */
+/* 로고 */
 const LOGO_DATA_URI = "data:image/png;base64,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";
-(function setLogo(){
-  const brand = document.getElementById('brandLogo');
-  const footer = document.getElementById('footerLogo');
-  if(brand) brand.src = LOGO_DATA_URI;
-  if(footer) footer.src = LOGO_DATA_URI;
+(function(){
+  var b = document.getElementById('brandLogo'), f = document.getElementById('footerLogo');
+  if(b) b.src = LOGO_DATA_URI;
+  if(f) f.src = LOGO_DATA_URI;
 })();
 
-/* ============================================================
-   FAQ 아코디언
-============================================================ */
-document.querySelectorAll('.faq-q').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.parentElement;
-    const opening = !item.classList.contains('active');
-    document.querySelectorAll('.faq-item').forEach(i => {
+/* FAQ 아코디언 */
+document.querySelectorAll('.faq-q').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.parentElement;
+    var opening = !item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(function(i){
       i.classList.remove('active');
-      const q = i.querySelector('.faq-q');
+      var q = i.querySelector('.faq-q');
       if(q) q.setAttribute('aria-expanded', 'false');
     });
-    if(opening){
-      item.classList.add('active');
-      btn.setAttribute('aria-expanded', 'true');
-    }
+    if(opening){ item.classList.add('active'); btn.setAttribute('aria-expanded', 'true'); }
   });
 });
 
-/* ============================================================
-   연락처 자동 하이픈 (모든 폼)
-============================================================ */
-document.querySelectorAll('.lead-phone').forEach(input => {
-  input.addEventListener('input', function(e){
-    let v = e.target.value.replace(/[^0-9]/g,'');
-    if(v.length < 4) e.target.value = v;
-    else if(v.length < 8) e.target.value = v.replace(/(\d{3})(\d{1,4})/, '$1-$2');
-    else e.target.value = v.replace(/(\d{3})(\d{3,4})(\d{1,4})/, '$1-$2-$3').slice(0,13);
-  });
-});
+/* 가이드 전체 보기 */
+(function(){
+  var list = document.getElementById('guideList'), more = document.getElementById('guideMore');
+  if(!list || !more) return;
+  more.addEventListener('click', function(){ list.classList.remove('fold'); more.style.display = 'none'; });
+})();
 
-/* ============================================================
-   개인정보 동의 '자세히' 토글
-============================================================ */
-document.querySelectorAll('.agree-toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const detail = btn.parentElement.querySelector('.agree-detail');
-    const open = detail.hidden;
-    detail.hidden = !open;
-    btn.textContent = open ? '접기' : '자세히';
-    btn.setAttribute('aria-expanded', String(open));
-  });
-});
-
-/* ============================================================
-   Floating CTA → 상단 폼으로 스크롤
-============================================================ */
-/* 상단 폼이 보이는 동안은 고정 버튼 숨김 */
-if(window.IntersectionObserver){
-  const fc = document.getElementById('floatingCta');
-  new IntersectionObserver(([en]) => { fc.classList.toggle('is-hidden', en.isIntersecting); }, {threshold:.25}).observe(document.getElementById('apply'));
-}
-document.querySelector('#floatingCta button').addEventListener('click', () => {
-  document.getElementById('apply').scrollIntoView({behavior:'smooth', block:'center'});
-  setTimeout(()=>{ const p = document.getElementById('phone'); if(p) p.focus({preventScroll:true}); }, 600);
-});
-
-/* ============================================================
-   폼 제출 → 웹훅 전송 → taxpartner.kr 리다이렉트 (모든 폼 공통)
-============================================================ */
-document.querySelectorAll('.lead-form').forEach(form => {
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    const nameEl = form.querySelector('.lead-name');
-    const name = nameEl.value.trim();
-    const phoneEl = form.querySelector('.lead-phone');
-    const phone = phoneEl.value.trim();
-    const agree = form.querySelector('.lead-agree').checked;
-
-    if(!name){ alert('이름을 입력해주세요.'); nameEl.focus(); return; }
-    const phoneDigits = phone.replace(/[^0-9]/g,'');
-    if(!phone || phoneDigits.length < 10){ alert('올바른 연락처를 입력해주세요.'); phoneEl.focus(); return; }
-    if(!agree){ alert('개인정보 수집·이용에 동의해주세요.'); return; }
-
-    const btn = form.querySelector('.lead-submit');
-    btn.disabled = true;
-    btn.textContent = '확인 페이지로 이동 중...';
-
-    const managerId = (REDIRECT_URL.match(/managerID=([0-9]+)/) || [])[1] || 'unknown';
-
-    /* 1) 웹훅 백그라운드 전송 (페이지 이동에도 안정적) */
-    if(LEAD_WEBHOOK_URL){
-      try{
-        const payload = new FormData();
-        payload.append('name', name);
-        payload.append('phone', phone);
-        payload.append('company', '(미입력)');
-        payload.append('source', 'goyongeum_' + managerId + '_v6');
-        payload.append('submittedAt', new Date().toISOString());
-        if(navigator.sendBeacon){
-          navigator.sendBeacon(LEAD_WEBHOOK_URL, payload);
-        } else {
-          fetch(LEAD_WEBHOOK_URL, {method:'POST', body:payload, keepalive:true, mode:'no-cors'});
-        }
-      } catch(err){ console.warn('lead send failed:', err); }
-    }
-
-    /* 2) 로컬 백업 */
-    try{
-      const leads = JSON.parse(localStorage.getItem('goyongeum_leads') || '[]');
-      leads.push({name, phone, at:new Date().toISOString()});
-      localStorage.setItem('goyongeum_leads', JSON.stringify(leads));
-    } catch(e){}
-
-    /* 3) 진단 페이지 리다이렉트 */
-    setTimeout(()=>{ window.location.href = REDIRECT_URL; }, 250);
-  });
-});
+/* 위·아래 조회 버튼이 화면에 보이는 동안은 하단 고정 버튼 숨김 */
+(function(){
+  var fc = document.getElementById('floatingCta');
+  var targets = [document.getElementById('apply'), document.getElementById('apply-bottom')];
+  if(!fc || !window.IntersectionObserver) return;
+  var seen = [];
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      var at = seen.indexOf(en.target);
+      if(en.isIntersecting){ if(at < 0) seen.push(en.target); }
+      else if(at >= 0){ seen.splice(at, 1); }
+    });
+    fc.classList.toggle('is-hidden', seen.length > 0);
+  }, {threshold:.25});
+  targets.forEach(function(t){ if(t) io.observe(t); });
+})();
 </script>
 
 </body>
